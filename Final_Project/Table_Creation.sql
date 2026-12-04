@@ -5,10 +5,10 @@ BEGIN;
 
 CREATE TABLE IF NOT EXISTS public."Licensed_Games"
 (
-    "Game_Name" text,
+    "Game_Name" character varying(88)[],
     "Developer" character varying(65)[],
     "Publisher" character varying(70)[],
-    "IP_Name" text,
+    "IP_Name" character varying(86)[],
     "Who_Owns_The_IP" character varying(80)[],
     "Number_of_Platforms" integer,
     PRIMARY KEY ("IP_Name")
@@ -16,11 +16,11 @@ CREATE TABLE IF NOT EXISTS public."Licensed_Games"
 
 CREATE TABLE IF NOT EXISTS public."List_of_Games"
 (
-    "Game_Name" text,
-    "Console_Name" text,
+    "Game_Name" character varying(100)[],
+    "Console_Name" character varying(58)[],
     "Develaper" character varying(70)[],
     "Publisher" character varying(80)[],
-    "IP_Name" text,
+    "IP_Name" character varying(90)[],
     "Regions_Released_to" character varying(25)[],
     PRIMARY KEY ("Game_Name")
 );

@@ -18,10 +18,9 @@ CREATE TABLE IF NOT EXISTS public."List_of_Games"
 (
     "Game_Name" character varying(100)[],
     "Console_Name" character varying(58)[],
-    "Develaper" character varying(70)[],
+    "Developer" character varying(70)[],
     "Publisher" character varying(80)[],
     "IP_Name" character varying(90)[],
-    "Regions_Released_to" character varying(25)[],
     PRIMARY KEY ("Game_Name")
 );
 
@@ -32,15 +31,6 @@ CREATE TABLE IF NOT EXISTS public."Publishers"
     "Active_or_Defunct" character varying(10)[],
     "Description" text,
     PRIMARY KEY ("Publisher_Name")
-);
-
-CREATE TABLE IF NOT EXISTS public."Developers"
-(
-    "Developer" character varying(40)[],
-    "Game_Name" character varying(100)[],
-    "Genre" character varying(55)[],
-    "Release_Date" date,
-    PRIMARY KEY ("Developer")
 );
 
 CREATE TABLE IF NOT EXISTS public."Nintendo_IP"
@@ -70,17 +60,26 @@ CREATE TABLE IF NOT EXISTS public."Nintendo_Console"
     PRIMARY KEY ("Console_Name")
 );
 
+CREATE TABLE IF NOT EXISTS public."Developers "
+(
+    "Developer" character varying(77)[],
+    "Founded_Date" date,
+    "Location" character varying(82)[],
+    "Description" text,
+    PRIMARY KEY ("Developer")
+);
+
+CREATE TABLE IF NOT EXISTS public."Game_Info"
+(
+    "Game_Name" character varying(110)[],
+    "Genre" text,
+    "Release_Date" date,
+    "Regions_Released" character varying(14)[]
+);
+
 ALTER TABLE IF EXISTS public."Licensed_Games"
     ADD CONSTRAINT "Game_Name" FOREIGN KEY ("Game_Name")
     REFERENCES public."List_of_Games" ("Game_Name") MATCH SIMPLE
-    ON UPDATE NO ACTION
-    ON DELETE NO ACTION
-    NOT VALID;
-
-
-ALTER TABLE IF EXISTS public."Licensed_Games"
-    ADD CONSTRAINT "Developer_Name" FOREIGN KEY ("Developer")
-    REFERENCES public."Developers" ("Developer") MATCH SIMPLE
     ON UPDATE NO ACTION
     ON DELETE NO ACTION
     NOT VALID;
@@ -97,14 +96,6 @@ ALTER TABLE IF EXISTS public."Licensed_Games"
 ALTER TABLE IF EXISTS public."List_of_Games"
     ADD CONSTRAINT "Console_Name" FOREIGN KEY ("Console_Name")
     REFERENCES public."Nintendo_Console" ("Console_Name") MATCH SIMPLE
-    ON UPDATE NO ACTION
-    ON DELETE NO ACTION
-    NOT VALID;
-
-
-ALTER TABLE IF EXISTS public."List_of_Games"
-    ADD CONSTRAINT "Develaper" FOREIGN KEY ("Develaper")
-    REFERENCES public."Developers" ("Developer") MATCH SIMPLE
     ON UPDATE NO ACTION
     ON DELETE NO ACTION
     NOT VALID;
@@ -142,7 +133,15 @@ ALTER TABLE IF EXISTS public."List_of_Games"
     NOT VALID;
 
 
-ALTER TABLE IF EXISTS public."Developers"
+ALTER TABLE IF EXISTS public."List_of_Games"
+    ADD CONSTRAINT "Developer" FOREIGN KEY ("Developer")
+    REFERENCES public."Developers " ("Developer") MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
+    NOT VALID;
+
+
+ALTER TABLE IF EXISTS public."Game_Info"
     ADD CONSTRAINT "Game_Name" FOREIGN KEY ("Game_Name")
     REFERENCES public."List_of_Games" ("Game_Name") MATCH SIMPLE
     ON UPDATE NO ACTION
